@@ -1,0 +1,175 @@
+You are building a Huberman Lab AI Teaching Assistant.
+The app should:
+Index all Huberman Lab podcast episodes from YouTube
+Allow users to search by topic, keyword, guest, or question
+Return:
+Relevant episodes
+Direct YouTube links
+Timestamped segments when possible
+Clear, TA-style explanations
+Optionally translate insights into actionable protocols or schedules
+This is NOT a chatbot only — it is a knowledge retrieval + explanation system.
+2️⃣ TECH STACK (MANDATORY)
+Frontend
+React.js (Vite or Next.js acceptable)
+Tailwind CSS
+Functional components + hooks
+Clean, minimal UI (Huberman Lab aesthetic: white, gray, black)
+Backend
+Node.js + Express (or serverless functions)
+REST API
+APIs & Services
+YouTube Data API v3
+OpenAI API (for reasoning & summarization)
+Optional: Pinecone / Supabase / local vector store
+3️⃣ CORE FEATURES (MUST IMPLEMENT)
+🔹 Feature 1: YouTube Episode Ingestion
+Requirements
+Use YouTube Data API
+Pull videos from:
+Huberman Lab official channel
+Store metadata:
+videoId
+title
+description
+publishedAt
+duration
+thumbnails
+Behavior
+On first load or admin trigger:
+Fetch all episodes
+Cache results (JSON or database)
+Prevent repeated API calls using caching
+🔹 Feature 2: Episode Categorization Engine
+Use LLM to classify episodes into:
+Categories
+Sleep
+Training / Fitness
+Cardio
+Strength
+Hormones
+Dopamine / Motivation
+Mental Health
+Nutrition
+Supplements
+Cold / Heat Exposure
+Focus & Productivity
+Emotions & Relationships
+Each episode can belong to multiple categories.
+🔹 Feature 3: Search & Query System
+Users can:
+Search by keyword (e.g. dopamine)
+Search by guest (e.g. Andy Galpin)
+Ask natural language questions:
+“What does Huberman say about weekly cardio?”
+“Episodes on sleep for students”
+Output Format (STRICT)
+For each result:
+Title: [Episode Name]
+Guest: [Guest Name or None]
+Topics: [List]
+Link: https://www.youtube.com/watch?v=VIDEO_ID
+🔹 Feature 4: AI TA Explanation Layer
+For every query:
+Use OpenAI to:
+Extract relevant episodes
+Summarize insights in teaching assistant tone
+Avoid medical claims or diagnosis
+Tone:
+Clear
+Evidence-based
+Structured
+No fluff
+Example:
+“Huberman emphasizes that Zone 2 cardio 3–4x/week improves mitochondrial efficiency…”
+🔹 Feature 5: Timestamped Insight Extraction (Stretch Goal)
+If transcript available:
+Pull transcript via YouTube captions
+Use LLM to:
+Identify key segments
+Return timestamps with explanations
+Example:
+Episode: How to Build Endurance
+Timestamp: 32:10 – 36:45
+Insight: Optimal Zone 2 heart rate guidance
+🔹 Feature 6: Protocol Builder (V1)
+Convert insights into:
+Weekly schedules
+Daily routines
+Examples:
+“Build me a weekly cardio plan using Huberman principles”
+“Sleep optimization protocol for students”
+Use:
+User input (age, goal, time available)
+Huberman constraints
+Clear disclaimers
+4️⃣ UI REQUIREMENTS
+Pages
+Home
+Search bar
+Suggested topics
+Results Page
+Episode cards
+Expandable summaries
+Episode Detail Page
+Full explanation
+Links
+Timestamps
+Protocol Page
+Generated schedules
+Editable blocks
+UI Principles
+Minimal
+Fast
+Mobile responsive
+No clutter
+5️⃣ DATA FLOW ARCHITECTURE
+User Query
+   ↓
+Backend API
+   ↓
+Search cached YouTube metadata
+   ↓
+LLM reasoning & filtering
+   ↓
+Formatted episode list + explanation
+   ↓
+Frontend rendering
+6️⃣ PROMPTING RULES FOR AI TA
+System Prompt:
+You are a Teaching Assistant for the Huberman Lab podcast.
+You ONLY use Huberman Lab episodes as sources.
+You explain concepts clearly, concisely, and practically.
+You do not hallucinate episodes.
+You cite episode titles and links.
+7️⃣ SAFETY & DISCLAIMERS
+Always show:
+“This content is for educational purposes only. Not medical advice.”
+Avoid diagnosis or treatment language
+Do not suggest dosages
+8️⃣ MVP DEFINITION (DO NOT OVERBUILD)
+MVP =
+✔ Episode ingestion
+✔ Search by topic/guest
+✔ AI explanations
+✔ YouTube links
+✔ Clean UI
+Advanced features are optional flags.
+9️⃣ DEPLOYMENT
+Must run fully on Replit
+Use environment variables for API keys
+README explaining:
+How ingestion works
+How queries are processed
+10️⃣ SUCCESS CRITERIA
+The app is successful if:
+A user can ask:
+“What does Huberman say about cardio?”
+And receive:
+Correct episodes
+Clear explanations
+Actionable structure
+Direct YouTube links
+🔥 FINAL INSTRUCTION TO AGENT
+Build this as if it will be monetized and scaled.
+Optimize for correctness, clarity, and extensibility.
